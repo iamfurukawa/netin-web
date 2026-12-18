@@ -13,9 +13,10 @@ services:
       traefik.http.routers.netin-web.rule: Host(`glados.13997906387.xyz`)
       traefik.http.routers.netin-web.entrypoints: web
       traefik.http.services.netin-web.loadbalancer.server.port: "80"
+      traefik.docker.network: netin-network
     networks:
-      - nginxnet
+      - netin-network
 
 networks:
-  nginxnet:
+  netin-network:
     external: true
