@@ -5,12 +5,12 @@ services:
       context: .
       dockerfile: Dockerfile
       args:
-        VITE_API_BASE_URL: https://glados-server.13997906387.xyz
+        VITE_API_BASE_URL: https://glados-server.iamfurukawa.app
         VITE_GIPHY_API_KEY: ${VITE_GIPHY_API_KEY}
     restart: unless-stopped
     labels:
       traefik.enable: "true"
-      traefik.http.routers.netin-web.rule: Host(`glados.13997906387.xyz`)
+      traefik.http.routers.netin-web.rule: Host(`glados.iamfurukawa.app`)
       traefik.http.routers.netin-web.entrypoints: web
       traefik.http.services.netin-web.loadbalancer.server.port: "80"
       traefik.docker.network: netin-network
